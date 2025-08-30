@@ -1,0 +1,203 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  background-color: #1a1a1a;
+  color: #ffffff;
+  overflow: hidden; /* スクロールバーを消す */
+}
+
+#app-container {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#ui-container {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 20px;
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  text-align: right;
+  z-index: 10;
+  width: 280px;
+}
+
+h1 {
+  margin: 0 0 10px 0;
+}
+
+p {
+  margin: 0;
+  font-size: 1.2em;
+}
+
+.action-buttons {
+  margin-top: 15px;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.action-buttons button {
+  padding: 8px 12px;
+  border: 1px solid #fff;
+  background-color: transparent;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.action-buttons button:hover {
+  background-color: #fff;
+  color: #1a1a1a;
+}
+
+#reset-button:hover {
+    background-color: #c82333;
+    border-color: #c82333;
+    color: #fff;
+}
+
+#store-container {
+  position: fixed;
+  top: 305px; /* Position below upgrades */
+  right: 20px;
+  width: 280px;
+  height: 50%; /* Adjust height */
+  background-color: rgba(0, 0, 0, 0.5);
+  border-radius: 10px;
+  padding: 20px;
+  overflow-y: auto; /* アイテムが増えたらスクロール */
+  z-index: 10;
+}
+
+.store-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  margin-bottom: 10px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-radius: 5px;
+}
+
+.store-item .info {
+  text-align: left;
+}
+
+.store-item .info .name {
+  font-weight: bold;
+}
+
+.store-item .info .cost {
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+.store-item .buy-button {
+  padding: 8px 12px;
+  border: none;
+  background-color: #4CAF50;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.store-item .buy-button:hover {
+  background-color: #45a049;
+}
+
+.store-item .buy-button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+#upgrade-container {
+  position: fixed;
+  top: 215px; /* Position below the main UI */
+  right: 20px;
+  width: 280px;
+  background-color: rgba(0, 0, 0, 0.3); /* Slightly different background */
+  border-radius: 10px;
+  padding: 10px 20px;
+  z-index: 10;
+  display: flex; /* Use flexbox to show upgrades horizontally */
+  gap: 10px;
+  flex-wrap: wrap; /* Allow wrapping if many upgrades */
+  min-height: 70px; /* Ensure container has height even when empty */
+}
+
+.upgrade-item {
+  width: 50px; /* Square-ish shape */
+  height: 50px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid #fff;
+  border-radius: 5px;
+  cursor: pointer;
+  position: relative; /* For tooltip */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 24px; /* For a placeholder icon/text */
+}
+
+.upgrade-item:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.upgrade-item.purchased {
+  background-color: #4CAF50;
+  border-color: #4CAF50;
+  opacity: 0.6;
+}
+
+.upgrade-item.cannot-afford {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+.upgrade-item .tooltip {
+  visibility: hidden;
+  width: 220px;
+  background-color: #222;
+  color: #fff;
+  text-align: left;
+  border-radius: 6px;
+  padding: 10px;
+  position: absolute;
+  z-index: 1;
+  bottom: 110%; /* Position above the item */
+  left: 50%;
+  margin-left: -110px; /* Center the tooltip */
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none; /* So tooltip doesn't interfere with hover */
+}
+
+.upgrade-item:hover .tooltip {
+  visibility: visible;
+  opacity: 1;
+}
+
+.upgrade-item .tooltip .name {
+  font-weight: bold;
+  font-size: 1.1em;
+  margin-bottom: 5px;
+}
+
+.upgrade-item .tooltip .description {
+    margin-bottom: 8px;
+}
+
+.upgrade-item .tooltip .cost {
+  color: #88caff; /* A nice color for cost */
+  font-weight: bold;
+}

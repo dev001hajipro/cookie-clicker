@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cookie Clicker</title>
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <div id="app-container"></div>
+    <div id="ui-container">
+      <h1>Cookie Clicker</h1>
+      <p>Cookies: <span id="cookie-count">0</span></p>
+      <p>CPS: <span id="cps-count">0.0</span></p>
+
+      <div class="action-buttons">
+        <button id="save-button">Save</button>
+        <button id="reset-button">Reset</button>
+        <button id="format-toggle-button">Raw Numbers</button>
+      </div>
+    </div>
+        <div id="upgrade-container"></div>
+    <div id="store-container"></div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
